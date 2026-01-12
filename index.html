@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Power BI Service - Standard Operating Procedure</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #f3b300 0%, #f2c811 50%, #e8b004 100%);
+        }
+        
+        .powerbi-yellow {
+            color: #f2c811;
+        }
+        
+        .powerbi-dark {
+            background-color: #1a1a2e;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .nav-link.active {
+            background: rgba(242, 200, 17, 0.2);
+            border-left: 3px solid #f2c811;
+        }
+        
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        
+        .accordion-content.open {
+            max-height: 2000px;
+        }
+        
+        .step-number {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f2c811, #e8b004);
+            color: #1a1a2e;
+            font-weight: bold;
+        }
+        
+        .concept-card {
+            border-left: 4px solid #f2c811;
+        }
+        
+        @media print {
+            .no-print { display: none; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation Sidebar -->
+    <nav id="sidebar" class="fixed left-0 top-0 h-full w-64 powerbi-dark text-white overflow-y-auto z-50 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 no-print">
+        <div class="p-6 border-b border-gray-700">
+            <div class="flex items-center gap-3">
+                <i class="fas fa-chart-bar text-2xl powerbi-yellow"></i>
+                <div>
+                    <h2 class="font-bold text-lg">Power BI Service</h2>
+                    <p class="text-xs text-gray-400">Standard Operating Procedure</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="p-4">
+            <p class="text-xs text-gray-500 uppercase tracking-wider mb-3">Contents</p>
+            <ul class="space-y-1">
+                <li><a href="#overview" class="nav-link block px-3 py-2 rounded hover:bg-gray-700 transition"><i class="fas fa-home w-5 mr-2"></i>Overview</a></li>
+                <li><a href="#capabilities" class="nav-link block px-3 py-2 rounded hover:bg-gray-700 transition"><i class="fas fa-tasks w-5 mr-2"></i>Capabilities</a></li>
+                <li><a href="#create-share" class="nav-link block px-3 py-2 rounded hover:bg-gray-700 transition"><i class="fas fa-share-alt w-5 mr-2"></i>Create & Share</a></li>
+                <li><a href="#consume-interact" class="nav-link block px-3 py-2 rounded hover:bg-gray-700 transition"><i class="fas fa-eye w-5 mr-2"></i>Consume & Interact</a></li>
+                <li><a href="#concepts" class="nav-link block px-3 py-2 rounded hover:bg-gray-700 transition"><i class="fas fa-book w-5 mr-2"></i>Key Concepts</a></li>
+                <li><a href="#glossary" class="nav-link block px-3 py-2 rounded hover:bg-gray-700 transition"><i class="fas fa-list-alt w-5 mr-2"></i>Glossary</a></li>
+                <li><a href="#best-practices" class="nav-link block px-3 py-2 rounded hover:bg-gray-700 transition"><i class="fas fa-star w-5 mr-2"></i>Best Practices</a></li>
+                <li><a href="#checklist" class="nav-link block px-3 py-2 rounded hover:bg-gray-700 transition"><i class="fas fa-check-square w-5 mr-2"></i>Quick Checklist</a></li>
+            </ul>
+        </div>
+        
+        <div class="absolute bottom-0 left-0 right-0 p-4 border-t border-gray-700 bg-gray-900">
+            <button onclick="window.print()" class="w-full bg-yellow-500 text-gray-900 py-2 rounded font-medium hover:bg-yellow-400 transition">
+                <i class="fas fa-print mr-2"></i>Print SOP
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Toggle -->
+    <button id="menuToggle" class="lg:hidden fixed top-4 left-4 z-50 bg-gray-900 text-white p-3 rounded-lg shadow-lg no-print">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Main Content -->
+    <main class="lg:ml-64 min-h-screen">
+        <!-- Hero Section -->
+        <header id="overview" class="gradient-bg text-gray-900 py-16 px-6">
+            <div class="max-w-4xl mx-auto">
+                <div class="flex items-center gap-2 text-sm mb-4">
+                    <span class="bg-gray-900 text-white px-3 py-1 rounded-full">Microsoft Fabric</span>
+                    <span class="bg-white/30 px-3 py-1 rounded-full">Power BI</span>
+                </div>
+                <h1 class="text-4xl md:text-5xl font-bold mb-4">Power BI Service</h1>
+                <p class="text-xl opacity-90 mb-6">Standard Operating Procedure</p>
+                <p class="text-lg max-w-2xl">A comprehensive guide to understanding and working with the Power BI service (app.powerbi.com). Learn the key terms, concepts, and best practices for creating, sharing, and consuming business intelligence content.</p>
+                
+                <div class="mt-8 flex flex-wrap gap-4">
+                    <div class="bg-white/20 backdrop-blur px-4 py-3 rounded-lg">
+                        <i class="fas fa-users mr-2"></i>
+                        <span class="font-medium">For Designers & Business Users</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Capabilities Section -->
+        <section id="capabilities" class="py-16 px-6 bg-white">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-3xl font-bold text-gray-900 mb-2">What You Can Do in Power BI Service</h2>
+                <p class="text-gray-600 mb-8">The Power BI service enables users to perform a variety of tasks, broadly categorized into two main activities.</p>
+                
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-xl card-hover transition-all duration-300">
+                        <div class="w-14 h-14 bg-blue-500 rounded-xl flex items-center justify-center mb-4">
+                            <i class="fas fa-pencil-ruler text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Create & Share Content</h3>
+                        <p class="text-gray-600 mb-4">Build and organize content, enabling others to consume and interact with data effectively.</p>
+                        <a href="#create-share" class="text-blue-600 font-medium hover:underline">Learn more →</a>
+                    </div>
+                    
+                    <div class="bg-gradient-to-br from-green-50 to-green-100 p-6 rounded-xl card-hover transition-all duration-300">
+                        <div class="w-14 h-14 bg-green-500 rounded-xl flex items-center justify-center mb-4">
+                            <i class="fas fa-chart-line text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Consume & Interact</h3>
+                        <p class="text-gray-600 mb-4">Interact with and derive insights from content, enabling data-driven decision-making.</p>
+                        <a href="#consume-interact" class="text-green-600 font-medium hover:underline">Learn more →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Create & Share Section -->
+        <section id="create-share" class="py-16 px-6 bg-gray-50">
+            <div class="max-w-4xl mx-auto">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-12 h-12 bg-blue-500 rounded-xl flex items-center justify-center">
+                        <i class="fas fa-share-alt text-white text-lg"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-3xl font-bold text-gray-900">Create and Share Content</h2>
+                        <p class="text-gray-600">For Designers and Creators</p>
+                    </div>
+                </div>
+                
+                <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-8">
+                    <p class="text-blue-800"><i class="fas fa-info-circle mr-2"></i>Users who create and share content are often referred to as <strong>designers</strong> or <strong>creators</strong>.</p>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+                        <button class="accordion-toggle w-full flex items-center justify-between p-5 text-left hover:bg-gray-50 transition">
+                            <div class="flex items-center gap-4">
+                                <div class="step-number">1</div>
+                                <div>
+                                    <h3 class="font-bold text-gray-900">Build Reports and Dashboards</h3>
+                                    <p class="text-sm text-gray-500">Design interactive visuals from semantic models</p>
+                                </div>
+                            </div>
+                            <i class="fas fa-chevron-down text-gray-400 transition-transform"></i>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="px-5 pb-5 border-t border-gray-100 pt-4">
+                                <p class="text-gray-600 mb-4">Use data from semantic models to design interactive visuals and dashboards that convey insights effectively.</p>
+                                <ul class="space-y-2 text-gray-600">
+                                    <li class="flex items-start gap-2"><i class="fas fa-check text-green-500 mt-1"></i>Connect to data sources and create semantic models</li>
+                                    <li class="flex items-start gap-2"><i class="fas fa-check text-green-500 mt-1"></i>Design visualizations (charts, graphs, tables, maps)</li>
+                                    <li class="flex items-start gap-2"><i class="fas fa-check text-green-500 mt-1"></i>Configure interactivity and drill-through capabilities</li>
+                                    <li class="flex items-start gap-2"><i class="fas fa-check text-green-500 mt-1"></i>Pin visuals to dashboards for quick monitoring</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+                        <button class="accordion-toggle w-full flex items-center justify-between p-5 text-left hover:bg-gray-50 transition">
+                            <div class="flex items-center gap-4">
+                                <div class="step-number">2</div>
+                                <div>
+                                    <h3 class="font-bold text-gray-900">Organize Content</h3>
+                                    <p class="text-sm text-gray-500">Group related content for better management</p>
+                                </div>
+                            </div>
+                            <i class="fas fa-chevron-down text-gray-400 transition-transform"></i>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="px-5 pb-5 border-t border-gray-100 pt-4">
+                                <p class="text-gray-600 mb-4">Group related reports, dashboards, and datasets into workspaces or apps for better management and sharing.</p>
+                                <ul class="space-y-2 text-gray-600">
+                                    <li class="flex items-start gap-2"><i class="fas fa-check text-green-500 mt-1"></i>Create workspaces for different teams or projects</li>
+                                    <li class="flex items-start gap-2"><i class="fas fa-check text-green-500 mt-1"></i>Organize content logically within workspaces</li>
+                                    <li class="flex items-start gap-2"><i class="fas fa-check text-green-500 mt-1"></i>Use naming conventions for easy discovery</li>
+                                    <li class="flex items-start gap-2"><i class="fas fa-check text-green-500 mt-1"></i>Set up folders and categorize content</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+                        <button class="accordion-toggle w-full flex items-center justify-between p-5 text-left hover:bg-gray-50 transition">
+                            <div class="flex items-center gap-4">
+                                <div class="step-number">3</div>
+                                <div>
+                                    <h3 class="font-bold text-gray-900">Collaborate with Others</h3>
+                                    <p class="text-sm text-gray-500">Share and manage permissions securely</p>
+                                </div>
+                            </div>
+                            <i class="fas fa-chevron-down text-gray-400 transition-transform"></i>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="px-5 pb-5 border-t border-gray-100 pt-4">
+                                <p class="text-gray-600 mb-4">Share content with colleagues or teams, assign roles, and manage permissions to ensure secure collaboration.</p>
+                                <ul class="space-y-2 text-gray-600">
+                                    <li class="flex items-start gap-2"><i class="fas fa-check text-green-500 mt-1"></i>Assign workspace roles (Admin, Member, Contributor, Viewer)</li>
+                                    <li class="flex items-start gap-2"><i class="fas fa-check text-green-500 mt-1"></i>Share reports and dashboards directly with users</li>
+                                    <li class="flex items-start gap-2"><i class="fas fa-check text-green-500 mt-1"></i>Configure row-level security for data access</li>
+                                    <li class="flex items-start gap-2"><i class="fas fa-check text-green-500 mt-1"></i>Monitor sharing and access through audit logs</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+                        <button class="accordion-toggle w-full flex items-center justify-between p-5 text-left hover:bg-gray-50 transition">
+                            <div class="flex items-center gap-4">
+                                <div class="step-number">4</div>
+                                <div>
+                                    <h3 class="font-bold text-gray-900">Publish Apps</h3>
+                                    <p class="text-sm text-gray-500">Bundle content for streamlined sharing</p>
+                                </div>
+                            </div>
+                            <i class="fas fa-chevron-down text-gray-400 transition-transform"></i>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="px-5 pb-5 border-t border-gray-100 pt-4">
+                                <p class="text-gray-600 mb-4">Bundle dashboards, reports, and datasets into apps for streamlined sharing with larger audiences.</p>
+                                <ul class="space-y-2 text-gray-600">
+                                    <li class="flex items-start gap-2"><i class="fas fa-check text-green-500 mt-1"></i>Configure app settings and branding</li>
+                                    <li class="flex items-start gap-2"><i class="fas fa-check text-green-500 mt-1"></i>Define navigation and content structure</li>
+                                    <li class="flex items-start gap-2"><i class="fas fa-check text-green-500 mt-1"></i>Set audience permissions and access groups</li>
+                                    <li class="flex items-start gap-2"><i class="fas fa-check text-green-500 mt-1"></i>Publish updates and manage versions</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Consume & Interact Section -->
+        <section id="consume-interact" class="py-16 px-6 bg-white">
+            <div class="max-w-4xl mx-auto">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-12 h-12 bg-green-500 rounded-xl flex items-center justify-center">
+                        <i class="fas fa-eye text-white text-lg"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-3xl font-bold text-gray-900">Consume and Interact with Content</h2>
+                        <p class="text-gray-600">For End Users and Business Users</p>
+                    </div>
+                </div>
+                
+                <div class="bg-green-50 border border-green-200 rounded-lg p-4 mb-8">
+                    <p class="text-green-800"><i class="fas fa-info-circle mr-2"></i>Users who consume content are often referred to as <strong>end users</strong>, <strong>consumers</strong>, or <strong>business users</strong>.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-gray-50 rounded-xl p-6 border border-gray-200">
+                        <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
+                            <i class="fas fa-search text-purple-600 text-xl"></i>
+                        </div>
+                        <h3 class="font-bold text-gray-900 mb-2">View and Explore Reports</h3>
+                        <p class="text-gray-600 text-sm mb-3">Interact with visuals, apply filters, and drill down into data to uncover insights.</p>
+                        <ul class="space-y-1 text-sm text-gray-500">
+                            <li>• Use filters and slicers</li>
+                            <li>• Drill down/up through hierarchies</li>
+                            <li>• Export data for further analysis</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-gray-50 rounded-xl p-6 border border-gray-200">
+                        <div class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center mb-4">
+                            <i class="fas fa-tachometer-alt text-orange-600 text-xl"></i>
+                        </div>
+                        <h3 class="font-bold text-gray-900 mb-2">Monitor Dashboards</h3>
+                        <p class="text-gray-600 text-sm mb-3">Stay updated on key metrics and trends by viewing live dashboards with real-time data.</p>
+                        <ul class="space-y-1 text-sm text-gray-500">
+                            <li>• Track KPIs at a glance</li>
+                            <li>• Set up data alerts</li>
+                            <li>• Pin to favorites for quick access</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-gray-50 rounded-xl p-6 border border-gray-200">
+                        <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+                            <i class="fas fa-th-large text-blue-600 text-xl"></i>
+                        </div>
+                        <h3 class="font-bold text-gray-900 mb-2">Use Apps</h3>
+                        <p class="text-gray-600 text-sm mb-3">Access collections of reports and dashboards shared by others to gain insights.</p>
+                        <ul class="space-y-1 text-sm text-gray-500">
+                            <li>• Install apps from AppSource</li>
+                            <li>• Navigate organized content</li>
+                            <li>• Access role-specific insights</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-gray-50 rounded-xl p-6 border border-gray-200">
+                        <div class="w-12 h-12 bg-pink-100 rounded-lg flex items-center justify-center mb-4">
+                            <i class="fas fa-bullseye text-pink-600 text-xl"></i>
+                        </div>
+                        <h3 class="font-bold text-gray-900 mb-2">Collaborate on Goals</h3>
+                        <p class="text-gray-600 text-sm mb-3">Track progress and contribute to shared scorecards and metrics.</p>
+                        <ul class="space-y-1 text-sm text-gray-500">
+                            <li>• View team scorecards</li>
+                            <li>• Track organizational objectives</li>
+                            <li>• Update progress on metrics</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Key Concepts Section -->
+        <section id="concepts" class="py-16 px-6 bg-gray-900 text-white">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-3xl font-bold mb-2">Power BI Service Concepts</h2>
+                <p class="text-gray-400 mb-8">Understanding these terms will help you navigate the Power BI service more effectively.</p>
+                
+                <div class="grid gap-4">
+                    <div class="concept-card bg-gray-800 rounded-lg p-5">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 bg-yellow-500 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-chart-pie text-gray-900"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg mb-1">Visualization</h3>
+                                <p class="text-gray-400 text-sm">A type of chart built by Power BI designers to display data from reports and semantic models. Visualizations are interactive and allow slicing, filtering, and drilling into data.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="concept-card bg-gray-800 rounded-lg p-5">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 bg-yellow-500 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-database text-gray-900"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg mb-1">Semantic Model <span class="text-xs text-gray-500">(formerly Dataset)</span></h3>
+                                <p class="text-gray-400 text-sm">A container of data used by designers to build reports, dashboards, and apps. Can combine multiple data sources into a single model.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="concept-card bg-gray-800 rounded-lg p-5">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 bg-yellow-500 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-th-large text-gray-900"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg mb-1">Dashboard</h3>
+                                <p class="text-gray-400 text-sm">A single screen with tiles of interactive visuals, text, and graphics, often used to monitor metrics or tell a story.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="concept-card bg-gray-800 rounded-lg p-5">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 bg-yellow-500 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-file-alt text-gray-900"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg mb-1">Report</h3>
+                                <p class="text-gray-400 text-sm">One or more pages of interactive visuals, text, and graphics based on a single semantic model, often organized to address specific questions or areas of interest.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="concept-card bg-gray-800 rounded-lg p-5">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 bg-yellow-500 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-cube text-gray-900"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg mb-1">App</h3>
+                                <p class="text-gray-400 text-sm">A collection of dashboards, reports, and semantic models bundled together for sharing with individuals, groups, or organizations.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="concept-card bg-gray-800 rounded-lg p-5">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 bg-yellow-500 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-folder-open text-gray-900"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg mb-1">Workspace</h3>
+                                <p class="text-gray-400 text-sm">A collaborative area where designers store and manage collections of dashboards and reports. Business users are assigned roles to interact with the content.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Glossary Section -->
+        <section id="glossary" class="py-16 px-6 bg-gray-50">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-3xl font-bold text-gray-900 mb-2">Complete Glossary</h2>
+                <p class="text-gray-600 mb-8">Reference guide for all Power BI service terminology.</p>
+                
+                <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+                    <table class="w-full">
+                        <thead>
+                            <tr class="bg-gray-100 border-b">
+                                <th class="text-left py-4 px-6 font-semibold text-gray-900">Term</th>
+                                <th class="text-left py-4 px-6 font-semibold text-gray-900">Definition</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-100">
+                            <tr class="hover:bg-gray-50">
+                                <td class="py-4 px-6 font-medium text-gray-900">Visualization</td>
+                                <td class="py-4 px-6 text-gray-600">Interactive chart for displaying data from reports and semantic models</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="py-4 px-6 font-medium text-gray-900">Semantic Model</td>
+                                <td class="py-4 px-6 text-gray-600">Container of data combining multiple sources for reports and dashboards</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="py-4 px-6 font-medium text-gray-900">Dashboard</td>
+                                <td class="py-4 px-6 text-gray-600">Single screen with tiles of visuals for monitoring metrics</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="py-4 px-6 font-medium text-gray-900">Report</td>
+                                <td class="py-4 px-6 text-gray-600">Multi-page interactive visuals based on a single semantic model</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="py-4 px-6 font-medium text-gray-900">App</td>
+                                <td class="py-4 px-6 text-gray-600">Bundled collection of dashboards, reports, and semantic models</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="py-4 px-6 font-medium text-gray-900">Workspace</td>
+                                <td class="py-4 px-6 text-gray-600">Collaborative area for storing and managing content with role-based access</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="py-4 px-6 font-medium text-gray-900">License & Subscription</td>
+                                <td class="py-4 px-6 text-gray-600">Determines access level (Free, Pro, Premium)</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="py-4 px-6 font-medium text-gray-900">Capacity</td>
+                                <td class="py-4 px-6 text-gray-600">Dedicated resources for performance and scalability (Premium feature)</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="py-4 px-6 font-medium text-gray-900">Workbook</td>
+                                <td class="py-4 px-6 text-gray-600">Excel file uploaded for viewing or as a data source</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="py-4 px-6 font-medium text-gray-900">Dataflow</td>
+                                <td class="py-4 px-6 text-gray-600">Reusable data transformation steps for centralized data preparation</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Best Practices Section -->
+        <section id="best-practices" class="py-16 px-6 bg-white">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-3xl font-bold text-gray-900 mb-2">Best Practices</h2>
+                <p class="text-gray-600 mb-8">Recommendations for maximizing productivity and collaboration within Power BI service.</p>
+                
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="border-2 border-yellow-400 rounded-xl p-6 bg-yellow-50">
+                        <h3 class="font-bold text-gray-900 mb-4 flex items-center gap-2">
+                            <i class="fas fa-lightbulb text-yellow-500"></i>
+                            For Designers
+                        </h3>
+                        <ul class="space-y-3 text-gray-700">
+                            <li class="flex items-start gap-2"><i class="fas fa-arrow-right text-yellow-500 mt-1 text-sm"></i>Use consistent naming conventions</li>
+                            <li class="flex items-start gap-2"><i class="fas fa-arrow-right text-yellow-500 mt-1 text-sm"></i>Document your semantic models</li>
+                            <li class="flex items-start gap-2"><i class="fas fa-arrow-right text-yellow-500 mt-1 text-sm"></i>Implement row-level security early</li>
+                            <li class="flex items-start gap-2"><i class="fas fa-arrow-right text-yellow-500 mt-1 text-sm"></i>Test reports before publishing</li>
+                            <li class="flex items-start gap-2"><i class="fas fa-arrow-right text-yellow-500 mt-1 text-sm"></i>Use workspaces to separate dev/prod</li>
+                            <li class="flex items-start gap-2"><i class="fas fa-arrow-right text-yellow-500 mt-1 text-sm"></i>Schedule regular data refreshes</li>
+                        </ul>
+                    </div>
+
+                    <div class="border-2 border-green-400 rounded-xl p-6 bg-green-50">
+                        <h3 class="font-bold text-gray-900 mb-4 flex items-center gap-2">
+                            <i class="fas fa-user text-green-500"></i>
+                            For Business Users
+                        </h3>
+                        <ul class="space-y-3 text-gray-700">
+                            <li class="flex items-start gap-2"><i class="fas fa-arrow-right text-green-500 mt-1 text-sm"></i>Bookmark frequently used reports</li>
+                            <li class="flex items-start gap-2"><i class="fas fa-arrow-right text-green-500 mt-1 text-sm"></i>Set up data alerts for key metrics</li>
+                            <li class="flex items-start gap-2"><i class="fas fa-arrow-right text-green-500 mt-1 text-sm"></i>Learn to use filters effectively</li>
+                            <li class="flex items-start gap-2"><i class="fas fa-arrow-right text-green-500 mt-1 text-sm"></i>Subscribe to report emails</li>
+                            <li class="flex items-start gap-2"><i class="fas fa-arrow-right text-green-500 mt-1 text-sm"></i>Provide feedback to designers</li>
+                            <li class="flex items-start gap-2"><i class="fas fa-arrow-right text-green-500 mt-1 text-sm"></i>Use Q&A for natural language queries</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Checklist Section -->
+        <section id="checklist" class="py-16 px-6 bg-gray-100">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-3xl font-bold text-gray-900 mb-2">Quick Start Checklist</h2>
+                <p class="text-gray-600 mb-8">Follow these steps to get started with Power BI service.</p>
+                
+                <div class="bg-white rounded-xl shadow-sm p-6">
+                    <div class="space-y-4">
+                        <label class="flex items-start gap-4 p-3 rounded-lg hover:bg-gray-50 cursor-pointer">
+                            <input type="checkbox" class="w-5 h-5 rounded border-gray-300 text-yellow-500 mt-0.5">
+                            <div>
+                                <span class="font-medium text-gray-900">Access Power BI Service</span>
+                                <p class="text-sm text-gray-500">Navigate to app.powerbi.com and sign in with your organizational account</p>
+                            </div>
+                        </label>
+                        
+                        <label class="flex items-start gap-4 p-3 rounded-lg hover:bg-gray-50 cursor-pointer">
+                            <input type="checkbox" class="w-5 h-5 rounded border-gray-300 text-yellow-500 mt-0.5">
+                            <div>
+                                <span class="font-medium text-gray-900">Verify Your License</span>
+                                <p class="text-sm text-gray-500">Confirm you have the appropriate license (Free, Pro, or Premium) for your needs</p>
+                            </div>
+                        </label>
+                        
+                        <label class="flex items-start gap-4 p-3 rounded-lg hover:bg-gray-50 cursor-pointer">
+                            <input type="checkbox" class="w-5 h-5 rounded border-gray-300 text-yellow-500 mt-0.5">
+                            <div>
+                                <span class="font-medium text-gray-900">Explore Your Home Page</span>
+                                <p class="text-sm text-gray-500">Familiarize yourself with favorites, recents, and recommended content</p>
+                            </div>
+                        </label>
+                        
+                        <label class="flex items-start gap-4 p-3 rounded-lg hover:bg-gray-50 cursor-pointer">
+                            <input type="checkbox" class="w-5 h-5 rounded border-gray-300 text-yellow-500 mt-0.5">
+                            <div>
+                                <span class="font-medium text-gray-900">Access Your Workspaces</span>
+                                <p class="text-sm text-gray-500">View workspaces you have access to and understand your role in each</p>
+                            </div>
+                        </label>
+                        
+                        <label class="flex items-start gap-4 p-3 rounded-lg hover:bg-gray-50 cursor-pointer">
+                            <input type="checkbox" class="w-5 h-5 rounded border-gray-300 text-yellow-500 mt-0.5">
+                            <div>
+                                <span class="font-medium text-gray-900">Install Available Apps</span>
+                                <p class="text-sm text-gray-500">Browse and install apps shared with you from the Apps section</p>
+                            </div>
+                        </label>
+                        
+                        <label class="flex items-start gap-4 p-3 rounded-lg hover:bg-gray-50 cursor-pointer">
+                            <input type="checkbox" class="w-5 h-5 rounded border-gray-300 text-yellow-500 mt-0.5">
+                            <div>
+                                <span class="font-medium text-gray-900">Open Your First Report</span>
+                                <p class="text-sm text-gray-500">Interact with a report - try filtering, drilling down, and exploring visuals</p>
+                            </div>
+                        </label>
+                        
+                        <label class="flex items-start gap-4 p-3 rounded-lg hover:bg-gray-50 cursor-pointer">
+                            <input type="checkbox" class="w-5 h-5 rounded border-gray-300 text-yellow-500 mt-0.5">
+                            <div>
+                                <span class="font-medium text-gray-900">Set Up Favorites</span>
+                                <p class="text-sm text-gray-500">Star important dashboards and reports for quick access</p>
+                            </div>
+                        </label>
+                    </div>
+                    
+                    <div class="mt-6 pt-6 border-t border-gray-200">
+                        <button onclick="resetChecklist()" class="text-sm text-gray-500 hover:text-gray-700">
+                            <i class="fas fa-redo mr-1"></i> Reset Checklist
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-gray-900 text-white py-12 px-6">
+            <div class="max-w-4xl mx-auto text-center">
+                <div class="flex items-center justify-center gap-3 mb-4">
+                    <i class="fas fa-chart-bar text-2xl powerbi-yellow"></i>
+                    <span class="font-bold text-xl">Power BI Service SOP</span>
+                </div>
+                <p class="text-gray-400 mb-6">A comprehensive guide to Microsoft Power BI Service</p>
+                <div class="flex justify-center gap-4 text-sm text-gray-500">
+                    <span>Microsoft Fabric</span>
+                    <span>•</span>
+                    <span>Power BI</span>
+                    <span>•</span>
+                    <span>Business Intelligence</span>
+                </div>
+                <p class="mt-8 text-xs text-gray-600">This SOP is based on official Microsoft documentation. For the latest information, visit docs.microsoft.com</p>
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const sidebar = document.getElementById('sidebar');
+        
+        menuToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('-translate-x-full');
+        });
+
+        // Close sidebar when clicking a link on mobile
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth < 1024) {
+                    sidebar.classList.add('-translate-x-full');
+                }
+            });
+        });
+
+        // Accordion functionality
+        document.querySelectorAll('.accordion-toggle').forEach(button => {
+            button.addEventListener('click', () => {
+                const content = button.nextElementSibling;
+                const icon = button.querySelector('.fa-chevron-down');
+                
+                content.classList.toggle('open');
+                icon.style.transform = content.classList.contains('open') ? 'rotate(180deg)' : 'rotate(0)';
+            });
+        });
+
+        // Active nav link highlighting
+        const sections = document.querySelectorAll('section[id], header[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (scrollY >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Reset checklist
+        function resetChecklist() {
+            document.querySelectorAll('#checklist input[type="checkbox"]').forEach(checkbox => {
+                checkbox.checked = false;
+            });
+        }
+
+        // Save checklist state to localStorage
+        const checkboxes = document.querySelectorAll('#checklist input[type="checkbox"]');
+        
+        // Load saved state
+        checkboxes.forEach((checkbox, index) => {
+            const saved = localStorage.getItem(`checklist-${index}`);
+            if (saved === 'true') {
+                checkbox.checked = true;
+            }
+            
+            // Save on change
+            checkbox.addEventListener('change', () => {
+                localStorage.setItem(`checklist-${index}`, checkbox.checked);
+            });
+        });
+    </script>
+</body>
+</html>
